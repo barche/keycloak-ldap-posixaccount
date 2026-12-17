@@ -59,6 +59,16 @@ public class LdapPosixAccountFactory extends AbstractLDAPStorageMapperFactory im
                 .helpText("Basedir to be combined with username (default is " + LdapPosixAccount.LDAP_DEFAULT_HOME_BASEDIR + ")")
                 .type(ProviderConfigProperty.STRING_TYPE)
                 .add()
+                .property().name(LdapPosixAccount.LDAP_SAMBASID_PREFIX)
+                .label("Prefix for sambaSID")
+                .helpText("The uidNumber is appended to this prefix to form the sambaSID attribute (default is " + LdapPosixAccount.LDAP_DEFAULT_SAMBASID_PREFIX + ")")
+                .type(ProviderConfigProperty.STRING_TYPE)
+                .add()
+                .property().name(LdapPosixAccount.LDAP_ADD_SAMBA_SAMACCOUNT)
+                .label("Add sambaSamAccount")
+                .helpText("If true, the sambaSamAccount objectclass will be added (when changing password) to the user, with a sambaSID. Is using the password update extension, the NT password hash will also be generated.")
+                .type(ProviderConfigProperty.BOOLEAN_TYPE)
+                .add()
                 ;
         return config.build();
     }
